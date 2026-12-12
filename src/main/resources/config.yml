@@ -1,78 +1,78 @@
 # =================================================================== #
-#                       YTtab 配置文件                               #
-#                       作者: ytsj                                   #
+#                       YTtab configuration file                      #
+#                       Author: ytsj                                  #
 # =================================================================== #
-# 本配置文件用于控制 YTtab 插件的所有行为
-# 修改后请使用 /yttab reload 重载配置
+# This file controls all behaviour of the YTtab plugin
+# After editing, use /yttab reload to reload the configuration
 
-# ==================== 基本设置 ====================
-# 是否开启调试模式（控制台输出占位符解析日志）
-# true: 开启调试，输出详细日志；false: 仅输出重要信息
+# ==================== Basic settings ====================
+# Enable debug mode (prints placeholder parsing logs to the console)
+# true: debug on, print detailed logs; false: only print important messages
 debug: false
 
-# ==================== 欢迎消息设置 ====================
-# %yttab_welcome% 占位符对应的自定义消息（支持颜色代码和 PlaceholderAPI）
-# 此消息不会自动发送到聊天栏，仅供其他插件调用
-# 可以使用 %yttab_animation:Welcome% 动画占位符，以及 %player% 等 PAPI 变量
-welcome-message: "&r&7&l>>%yttab_animation:Welcome% 进入服务器: &3&l%player%&7&l! &7&l<<<<"
+# ==================== Welcome message ====================
+# Custom message for the %yttab_welcome% placeholder (supports color codes and PlaceholderAPI)
+# This message is never sent to chat automatically; it is only for other plugins to use
+# You can use the %yttab_animation:Welcome% animation placeholder and PAPI variables such as %player%
+welcome-message: "&r&7&l>>%yttab_animation:Welcome% joined the server: &3&l%player%&7&l! &7&l<<<<"
 
-# ==================== 动画设置 ====================
-# 定义动画序列，可在任意占位符中使用 %yttab_animation:动画名称%
-# 每个动画包含 frames（帧列表）和 interval-seconds（帧切换速度，单位：秒）
-# 支持 RGB 十六进制颜色（如 #FF0000）和传统 & 颜色代码（如 &c）
+# ==================== Animations ====================
+# Define animation sequences, usable anywhere via %yttab_animation:<animation name>%
+# Each animation has frames (the frame list) and interval-seconds (frame switch speed, in seconds)
+# Supports RGB hex colors (such as #FF0000) and classic & color codes (such as &c)
 animations:
-  # ---------- 欢迎动画（暗色调渐变打字机效果） ----------
+  # ---------- Welcome animation (dark-toned gradient typewriter effect) ----------
   Welcome:
-    # 动画帧列表（每帧是一个字符串）
+    # Animation frame list (each frame is a string)
     frames:
-      - '#AA2222欢_'          # 第1帧：暗红色“欢_”
-      - '#AA2222欢_'          # 第2帧：停留
-      - '#AA4422欢迎_'        # 第3帧：暗橙色“欢迎_”
-      - '#AA4422欢迎光_'      # 第4帧：增加“光”
-      - '#AA6622欢迎光临_'    # 第5帧：土黄色“欢迎光临_”
-      - '#AA6622欢迎光临Y_'   # 第6帧：增加“Y”
-      - '#8866AA欢迎光临YT_'  # 第7帧：暗紫灰“欢迎光临YT_”
-      - '#8866AA欢迎光临YT服_' # 第8帧：增加“服”
-      - '#5566AA欢迎光临YT服务_' # 第9帧：暗蓝灰“欢迎光临YT服务_”
-      - '#4466AA欢迎光临YT服务器_' # 第10帧：暗蓝“欢迎光临YT服务器_”
-      - '#4466AA欢迎光临YT服务器_' # 第11帧：停留
-      - '#8844AA欢迎光临YT服务_' # 第12帧：暗紫，开始回退，去掉“器”
-      - '#8844AA欢迎光临YT服_' # 第13帧：去掉“务”
-      - '#AA44AA欢迎光临YT_'  # 第14帧：暗品红，去掉“服”
-      - '#AA44AA欢迎光临Y_'   # 第15帧：去掉“T”
-      - '#AA2222欢迎光临_'    # 第16帧：暗红，去掉“Y”
-      - '#AA2222欢迎光临_'    # 第17帧：停留
-      - '#AA4422欢迎光_'      # 第18帧：暗橙，去掉“临”
-      - '#AA4422欢迎_'        # 第19帧：去掉“光”
-      - '#AA6622欢_'          # 第20帧：土黄，回到“欢”
-      - '#AA6622欢_'          # 第21帧：循环起点
-    # 帧切换速度（单位：秒），0.3秒一帧可产生较流畅的打字效果
+      - '#AA2222W_'           # Frame 1: dark red "W_"
+      - '#AA2222W_'           # Frame 2: hold
+      - '#AA4422We_'          # Frame 3: dark orange "We_"
+      - '#AA4422Wel_'         # Frame 4: add "l"
+      - '#AA6622Welc_'        # Frame 5: dark yellow "Welc_"
+      - '#AA6622Welco_'       # Frame 6: add "o"
+      - '#8866AAWelcom_'      # Frame 7: dark purple gray "Welcom_"
+      - '#8866AAWelcome_'     # Frame 8: add "e"
+      - '#5566AAWelcomeY_'    # Frame 9: dark blue gray "WelcomeY_"
+      - '#4466AAWelcomeYT_'   # Frame 10: dark blue "WelcomeYT_"
+      - '#4466AAWelcomeYT_'   # Frame 11: hold
+      - '#8844AAWelcomeY_'    # Frame 12: dark purple, start rewinding, remove "T"
+      - '#8844AAWelcome_'     # Frame 13: remove "Y"
+      - '#AA44AAWelcom_'      # Frame 14: dark magenta, remove "e"
+      - '#AA44AAWelco_'       # Frame 15: remove "m"
+      - '#AA2222Welc_'        # Frame 16: dark red, remove "o"
+      - '#AA2222Welc_'        # Frame 17: hold
+      - '#AA4422Wel_'         # Frame 18: dark orange, remove "c"
+      - '#AA4422We_'          # Frame 19: remove "l"
+      - '#AA6622W_'           # Frame 20: dark yellow, back to "W"
+      - '#AA6622W_'           # Frame 21: loop start
+    # Frame switch speed (in seconds); 0.3 s per frame gives a smooth typing effect
     interval-seconds: 0.3
 
-  # ---------- 主服务器 IP 动画（彩虹色流动，每个字符独立颜色） ----------
+  # ---------- Main server IP animation (rainbow flow, each character colored separately) ----------
   Server_Name_IP:
-    # 每一帧是一个完整的彩色字符串，每个字符用 #RRGGBB 颜色单独着色
+    # Each frame is a complete colored string; every character is colored individually with #RRGGBB
     frames:
-      # 第1帧：红、橙、黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝
+      # Frame 1: red, orange, yellow, green, blue, indigo, violet, red, orange, yellow, green, blue
       - '#FF4444m#FF8844c#FFCC44.#44FF44y#4488FFt#4444CCs#8844FFj#FF4444m#FF8844c#FFCC44.#44FF44c#4488FFn'
-      # 第2帧：橙、黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛
+      # Frame 2: orange, yellow, green, blue, indigo, violet, red, orange, yellow, green, blue, indigo
       - '#FF8844m#FFCC44c#44FF44.#4488FFy#4444CCt#8844FFs#FF4444j#FF8844m#FFCC44c#44FF44.#4488FFc#4444CCn'
-      # 第3帧：黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫
+      # Frame 3: yellow, green, blue, indigo, violet, red, orange, yellow, green, blue, indigo, violet
       - '#FFCC44m#44FF44c#4488FF.#4444CCy#8844FFt#FF4444s#FF8844j#FFCC44m#44FF44c#4488FF.#4444CCc#8844FFn'
-      # 第4帧：绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫、红
+      # Frame 4: green, blue, indigo, violet, red, orange, yellow, green, blue, indigo, violet, red
       - '#44FF44m#4488FFc#4444CC.#8844FFy#FF4444t#FF8844s#FFCC44j#44FF44m#4488FFc#4444CC.#8844FFc#FF4444n'
-      # 第5帧：蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫、红、橙
+      # Frame 5: blue, indigo, violet, red, orange, yellow, green, blue, indigo, violet, red, orange
       - '#4488FFm#4444CCc#8844FF.#FF4444y#FF8844t#FFCC44s#44FF44j#4488FFm#4444CCc#8844FF.#FF4444c#FF8844n'
-      # 第6帧：靛、紫、红、橙、黄、绿、蓝、靛、紫、红、橙、黄
+      # Frame 6: indigo, violet, red, orange, yellow, green, blue, indigo, violet, red, orange, yellow
       - '#4444CCm#8844FFc#FF4444.#FF8844y#FFCC44t#44FF44s#4488FFj#4444CCm#8844FFc#FF4444.#FF8844c#FFCC44n'
-      # 第7帧：紫、红、橙、黄、绿、蓝、靛、紫、红、橙、黄、绿
+      # Frame 7: violet, red, orange, yellow, green, blue, indigo, violet, red, orange, yellow, green
       - '#8844FFm#FF4444c#FF8844.#FFCC44y#44FF44t#4488FFs#4444CCj#8844FFm#FF4444c#FF8844.#FFCC44c#44FF44n'
-    # 帧切换速度（秒），0.5秒一帧产生流畅的流动感
+    # Frame switch speed (seconds); 0.5 s per frame gives a smooth flowing feel
     interval-seconds: 0.5
 
-  # ---------- 副服务器 IP 动画（彩虹色流动，每个字符独立颜色） ----------
+  # ---------- Secondary server IP animation (rainbow flow, each character colored separately) ----------
   Server_Name_IP_Sub:
-    # 副服务器 IP 的每一帧（彩虹流动，每个字符单独上色）
+    # Each frame of the secondary server IP (rainbow flow, every character colored separately)
     frames:
       - '#FF4444m#FF8844c#FFCC44.#44FF44y#4488FFt#4444CCs#8844FFj#FF4444m#FF8844c#FFCC44.#44FF44t#4488FFo#4444CCp'
       - '#FF8844m#FFCC44c#44FF44.#4488FFy#4444CCt#8844FFs#FF4444j#FF8844m#FFCC44c#44FF44.#4488FFt#4444CCo#8844FFp'
@@ -81,78 +81,81 @@ animations:
       - '#4488FFm#4444CCc#8844FF.#FF4444y#FF8844t#FFCC44s#44FF44j#4488FFm#4444CCc#8844FF.#FF4444t#FF8844o#FFCC44p'
       - '#4444CCm#8844FFc#FF4444.#FF8844y#FFCC44t#44FF44s#4488FFj#4444CCm#8844FFc#FF4444.#FF8844t#FFCC44o#44FF44p'
       - '#8844FFm#FF4444c#FF8844.#FFCC44y#44FF44t#4488FFs#4444CCj#8844FFm#FF4444c#FF8844.#FFCC44t#44FF44o#4488FFp'
-    interval-seconds: 0.5            # 帧切换速度（秒）
+    interval-seconds: 0.5            # Frame switch speed (seconds)
 
-  # ---------- 服务器标题简洁版（YT服务器 彩虹流动） ----------
+  # ---------- Server title, compact version (YT Server rainbow flow) ----------
   Server_Name_IP_Simple:
-    # 简洁标题的每一帧（5 个字一组彩虹流动）
+    # Each frame of the compact title (rainbow flow over a group of 5 characters)
     frames:
-      - '#FF4444Y#FF8844T#FFCC44服#4488FF务#8844FF器'   # 第1帧：Y红，T橙，服黄，务蓝，器紫
-      - '#FF8844Y#FFCC44T#4488FF服#8844FF务#FF44CC器'   # 第2帧：Y橙，T黄，服蓝，务紫，器粉
-      - '#FFCC44Y#4488FFT#8844FF服#FF44CC务#FF4444器'   # 第3帧：Y黄，T蓝，服紫，务粉，器红
-      - '#4488FFY#8844FFT#FF44CC服#FF4444务#FF8844器'   # 第4帧：Y蓝，T紫，服粉，务红，器橙
-      - '#8844FFY#FF44CCT#FF4444服#FF8844务#FFCC44器'   # 第5帧：Y紫，T粉，服红，务橙，器黄
-      - '#FF44CCY#FF4444T#FF8844服#FFCC44务#4488FF器'   # 第6帧：Y粉，T红，服橙，务黄，器蓝
-    interval-seconds: 0.5            # 帧切换速度（秒）
+      - '#FF4444Y#FF8844T#FFCC44S#4488FFv#8844FFr'   # Frame 1: Y red, T orange, S yellow, v blue, r purple
+      - '#FF8844Y#FFCC44T#4488FFS#8844FFv#FF44CCr'   # Frame 2: Y orange, T yellow, S blue, v purple, r pink
+      - '#FFCC44Y#4488FFT#8844FFS#FF44CCv#FF4444r'   # Frame 3: Y yellow, T blue, S purple, v pink, r red
+      - '#4488FFY#8844FFT#FF44CCS#FF4444v#FF8844r'   # Frame 4: Y blue, T purple, S pink, v red, r orange
+      - '#8844FFY#FF44CCT#FF4444S#FF8844v#FFCC44r'   # Frame 5: Y purple, T pink, S red, v orange, r yellow
+      - '#FF44CCY#FF4444T#FF8844S#FFCC44v#4488FFr'   # Frame 6: Y pink, T red, S orange, v yellow, r blue
+    interval-seconds: 0.5            # Frame switch speed (seconds)
 
-  # ---------- 服务器标题简洁版（暖色流动） ----------
+  # ---------- Server title, compact version (warm color flow) ----------
   Server_Name_IP_Simple2:
-    # 简洁标题暖色版的每一帧（金/暗金/橙/铜/亮橙轮转）
+    # Each frame of the compact warm-color title (gold / dark gold / orange / copper / bright orange rotation)
     frames:
-      - '#FFD700Y#DAA520T#FFA500服#CD7F32务#FF8C00器'   # 第1帧：Y金，T暗金，服橙，务铜，器亮橙
-      - '#DAA520Y#FFA500T#CD7F32服#FF8C00务#FFD700器'   # 第2帧：Y暗金，T橙，服铜，务亮橙，器金
-      - '#FFA500Y#CD7F32T#FF8C00服#FFD700务#DAA520器'   # 第3帧：Y橙，T铜，服亮橙，务金，器暗金
-      - '#CD7F32Y#FF8C00T#FFD700服#DAA520务#FFA500器'   # 第4帧：Y铜，T亮橙，服金，务暗金，器橙
-      - '#FF8C00Y#FFD700T#DAA520服#FFA500务#CD7F32器'   # 第5帧：Y亮橙，T金，服暗金，务橙，器铜
-    interval-seconds: 0.5            # 帧切换速度（秒）
+      - '#FFD700Y#DAA520T#FFA500S#CD7F32v#FF8C00r'   # Frame 1: Y gold, T dark gold, S orange, v copper, r bright orange
+      - '#DAA520Y#FFA500T#CD7F32S#FF8C00v#FFD700r'   # Frame 2: Y dark gold, T orange, S copper, v bright orange, r gold
+      - '#FFA500Y#CD7F32T#FF8C00S#FFD700v#DAA520r'   # Frame 3: Y orange, T copper, S bright orange, v gold, r dark gold
+      - '#CD7F32Y#FF8C00T#FFD700S#DAA520v#FFA500r'   # Frame 4: Y copper, T bright orange, S gold, v dark gold, r orange
+      - '#FF8C00Y#FFD700T#DAA520S#FFA500v#CD7F32r'   # Frame 5: Y bright orange, T gold, S dark gold, v orange, r copper
+    interval-seconds: 0.5            # Frame switch speed (seconds)
 
 
-# ==================== 显示：YTtab 自己显示 TAB 列表 ====================
-# 说明：开启后 YTtab 不用再装 TAB 插件，自己维护 Tab 列表页头/页脚、玩家列表名、
-#       侧边计分板、Boss 血条；如果同时装了 TAB，两边会互相覆盖，建议只留一个。
-# 所有文本都支持 %yttab_xxx% 占位符、%yttab_animation:动画名% 动画，
-# 装了 PlaceholderAPI 的话也支持外部 PAPI 变量。
+# ==================== Display: YTtab renders the TAB list itself ====================
+# Note: when enabled, YTtab no longer needs the TAB plugin; it maintains the Tab list
+#       header/footer, player list names, side scoreboard and boss bar by itself. If TAB is
+#       also installed, the two will overwrite each other, so keep only one of them.
+# All texts support %yttab_xxx% placeholders and %yttab_animation:<animation name>% animations,
+# and external PAPI variables as well when PlaceholderAPI is installed.
 display:
-  # 总开关：true 开启 YTtab 自带的 Tab 列表显示
+  # Master switch: true enables YTtab's built-in Tab list display
   enabled: true
-  # 装了 TAB 插件时是否强制用 YTtab 自己的显示（默认 false：检测到 TAB 就自动停用，避免两边抢 Tab 列表）
+  # Whether to force YTtab's own display when the TAB plugin is installed (default false:
+  # when TAB is detected it disables itself automatically so the two do not fight over the Tab list)
   force-own: false
-  # 刷新间隔（秒）：越小越流畅，开销也越大，1 秒一般够用
+  # Refresh interval (seconds): smaller is smoother but costs more; 1 second is usually enough
   interval-seconds: 1
-  # Tab 列表页头（按 Tab 键看到的最上面几行，每行一条，可写多行）
+  # Tab list header (the top lines seen when pressing Tab, one line per entry, multiple lines allowed)
   header:
-    - '&b&lYT服务器'
+    - '&b&lYT Server'
     - '&e%yttab_animation:Server_Name_IP_Simple%'
-    - '&7在线: &f%yttab_online%   &7TPS: &a%yttab_tps_1%'
-  # Tab 列表页脚（按 Tab 键看到的最下面几行，可写多行）
+    - '&7Online: &f%yttab_online%   &7TPS: &a%yttab_tps_1%'
+  # Tab list footer (the bottom lines seen when pressing Tab, one line per entry, multiple lines allowed)
   footer:
-    - '&7延迟: &a%yttab_ping%ms   &7内存: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
-  # 玩家自己在 Tab 列表里的名字格式（%player_name% 会替换成玩家名；留空表示不修改）
+    - '&7Ping: &a%yttab_ping%ms   &7Memory: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
+  # Name format of the player itself in the Tab list (%player_name% is replaced by the player name;
+  # leave empty to keep it unchanged)
   tablist-format: '&7[&b%yttab_online%&7] &f%player_name%'
-  # 侧边计分板（屏幕右侧）
+  # Side scoreboard (right side of the screen)
   scoreboard:
-    # 是否显示侧边计分板
+    # Whether to show the side scoreboard
     enabled: true
-    # 计分板标题
-    title: '&b&lYT服务器'
-    # 计分板内容（每行一条，最多 15 行）
+    # Scoreboard title
+    title: '&b&lYT Server'
+    # Scoreboard content (one line per entry, up to 15 lines)
     lines:
-      - '&7在线: &f%yttab_online%'
+      - '&7Online: &f%yttab_online%'
       - '&7TPS: &a%yttab_tps_1%'
       - '&7MSPT: &a%yttab_mspt%'
-      - '&7延迟: &a%yttab_ping%ms'
-      - '&7内存: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
-      - '&7区域: &f%yttab_region_id%'
+      - '&7Ping: &a%yttab_ping%ms'
+      - '&7Memory: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
+      - '&7Region: &f%yttab_region_id%'
       - '&8&m----------------'
-  # Boss 血条（屏幕上方进度条）
+  # Boss bar (progress bar at the top of the screen)
   bossbar:
-    # 是否显示 Boss 血条
+    # Whether to show the boss bar
     enabled: false
-    # 血条标题
+    # Boss bar title
     title: '&eTPS: &a%yttab_tps_1%'
-    # 颜色：PINK、BLUE、RED、GREEN、YELLOW、PURPLE、WHITE
+    # Color: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
     color: BLUE
-    # 样式：SOLID（实心）、SEGMENTED_6、SEGMENTED_10、SEGMENTED_12、SEGMENTED_20
+    # Style: SOLID (filled), SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
     style: SOLID
-    # 进度：0.0 到 1.0
+    # Progress: 0.0 to 1.0
     progress: 1.0

@@ -19,8 +19,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * YTtab 自带的 TAB 列表显示：页头页尾、玩家列表名、侧边计分板、Boss 血条。
- * 不依赖 TAB 插件本身；所有刷新都在玩家所属区域线程（Folia）或主线程（Paper）执行。
+ * YTtab's built-in TAB list display: header/footer, player list names, sidebar scoreboard, boss bar.
+ * Does not depend on the TAB plugin itself; all refreshes run on the player's region thread (Folia) or the main thread (Paper).
  */
 public final class DisplayManager {
 
@@ -53,14 +53,14 @@ public final class DisplayManager {
         this.reload();
     }
 
-    /** 从 config.yml 读取显示设置（中文注释见 config.yml 的 display 段）。 */
+    /** Reads display settings from config.yml (see the display section of config.yml). */
     public void reload() {
         this.enabled = this.plugin.getConfig().getBoolean("display.enabled", true);
-        // 装了 TAB 插件时默认不重复显示（避免两边抢 Tab 列表），想强制用 YTtab 的显示就设 force-own: true
+        // When the TAB plugin is installed, do not show a duplicate display by default (to avoid both fighting over the tab list); set force-own: true to force YTtab's display
         if (this.enabled && Bukkit.getPluginManager().getPlugin("TAB") != null
             && !this.plugin.getConfig().getBoolean("display.force-own", false)) {
             this.enabled = false;
-            this.plugin.getLogger().info("检测到 TAB 插件，YTtab 自带显示已自动停用（要强制用 YTtab 显示请设 display.force-own: true）");
+            this.plugin.getLogger().info("TAB plugin detected, YTtab's built-in display has been disabled automatically (set display.force-own: true to force YTtab's display)");
         }
         this.intervalTicks = Math.max(5L,
             this.plugin.getConfig().getLong("display.interval-seconds", 1L) * 20L);
@@ -68,7 +68,7 @@ public final class DisplayManager {
         this.footer = getList("display.footer");
         this.tablistFormat = this.plugin.getConfig().getString("display.tablist-format", "");
         this.scoreboardEnabled = this.plugin.getConfig().getBoolean("display.scoreboard.enabled", true);
-        this.scoreboardTitle = this.plugin.getConfig().getString("display.scoreboard.title", "&b&lYT服务器");
+        this.scoreboardTitle = this.plugin.getConfig().getString("display.scoreboard.title", "&b&lYT Server");
         this.scoreboardLines = getList("display.scoreboard.lines");
         this.bossbarEnabled = this.plugin.getConfig().getBoolean("display.bossbar.enabled", false);
         this.bossbarTitle = this.plugin.getConfig().getString("display.bossbar.title", "&eTPS: %yttab_tps_1%");
@@ -96,7 +96,7 @@ public final class DisplayManager {
         return new ArrayList<>(list);
     }
 
-    /** 启动所有在线玩家的显示（插件启用 / reload 时调用）。 */
+    /** Starts the display for all online players (called on plugin enable / reload). */
     public void start() {
         if (!this.enabled) {
             this.stop();
@@ -107,7 +107,7 @@ public final class DisplayManager {
         }
     }
 
-    /** 停止所有显示，并把计分板还给玩家（不占着）。 */
+    /** Stops all displays and returns the scoreboard to the player (does not keep it). */
     public void stop() {
         for (final SchedulerImpl.TaskHandle handle : this.tasks.values()) {
             handle.cancel();
@@ -168,7 +168,7 @@ public final class DisplayManager {
         }
     }
 
-    // ==================== tab 列表（页头页尾 + 玩家名） ====================
+    // ==================== tab list (header/footer + player names) ====================
 
     private void updateTabList(final Player player) {
         if (!this.header.isEmpty() || !this.footer.isEmpty()) {
@@ -181,12 +181,12 @@ public final class DisplayManager {
             try {
                 player.setPlayerListName(name);
             } catch (final Throwable ignored) {
-                // 名字太长等异常忽略
+                // Ignore exceptions such as a name that is too long
             }
         }
     }
 
-    // ==================== 侧边计分板 ====================
+    // ==================== Sidebar scoreboard ====================
 
     private void updateScoreboard(final Player player) {
         final PlayerBoard board = this.boards.computeIfAbsent(player.getUniqueId(),
@@ -206,7 +206,7 @@ public final class DisplayManager {
                 break;
             }
         }
-        // 行数变了：先把旧条目清掉
+        // Line count changed: clear the old entries first
         if (lines.size() != board.entries.size()) {
             board.clearEntries();
             while (board.entries.size() < lines.size()) {
@@ -215,7 +215,7 @@ public final class DisplayManager {
         }
         for (int i = 0; i < lines.size(); i++) {
             final String text = lines.get(i);
-            // 条目用不可见的颜色前缀保证唯一，前缀后面才是显示文字
+            // Entries use an invisible color prefix to stay unique; the display text follows the prefix
             final String entry = "\u00a7" + Integer.toHexString(i) + "\u00a7r" + text;
             final String old = i < board.entries.size() ? board.entries.get(i) : null;
             if (entry.equals(old)) {
@@ -238,7 +238,7 @@ public final class DisplayManager {
             player.setScoreboard(scoreboard);
             return new PlayerBoard(scoreboard, objective);
         } catch (final Throwable ex) {
-            this.plugin.getLogger().warning("创建计分板失败：" + ex.getMessage());
+            this.plugin.getLogger().warning("Failed to create scoreboard: " + ex.getMessage());
             return null;
         }
     }
@@ -251,11 +251,11 @@ public final class DisplayManager {
             final Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
             player.setScoreboard(main);
         } catch (final Throwable ignored) {
-            // 忽略
+            // Ignore
         }
     }
 
-    // ==================== Boss 血条 ====================
+    // ==================== Boss bar ====================
 
     private void updateBossbar(final Player player) {
         BossBar bar = this.bossbars.get(player.getUniqueId());
@@ -285,7 +285,7 @@ public final class DisplayManager {
         return this.plugin.getPlaceholderManager().parsePlaceholders(player, result);
     }
 
-    /** 单个玩家的侧边计分板状态。 */
+    /** Sidebar scoreboard state for a single player. */
     private static final class PlayerBoard {
         private final Scoreboard scoreboard;
         private final Objective objective;

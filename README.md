@@ -1,104 +1,114 @@
 # YTtab
 
-Minecraft 服务端 Tab 列表插件：一个 jar 同时提供性能/区域占位符和自带的 Tab 列表显示
-（页头页脚、玩家列表名、侧边计分板、Boss 血条），支持 Paper / Folia / Leaves，
-1.21.1 到 26.3 通用。
+A Minecraft tab list plugin: one jar provides performance and region placeholders
+and its own tab list display (header/footer, player list names, sidebar scoreboard,
+boss bar). Works on Paper / Folia / Leaves, Minecraft 1.21.1 through 26.3.
 
-英文版在分支 en。
+The Chinese version lives on branch main.
 
-## 功能
+## Features
 
-- 性能占位符：TPS、MSPT、Ping、内存、在线人数、运行时长、日期、时间、世界名、欢迎语
-- 区域占位符：玩家所在区域的 MSPT、TPS、负载、区域编号（走 YTFoliaTab 接口，没有 YTFolia 时不影响其他功能）
-- 动画占位符：%yttab_animation:动画名%，按 config.yml 里的帧序列循环播放，支持 RGB 颜色
-- 自带显示：Tab 页头/页脚、玩家列表名格式、侧边计分板、Boss 血条，全部支持占位符和动画
-- 与 TAB 插件共存：检测到 TAB 时自动停用自带显示，只注册 %yttab_% 占位符；执行 /tab reload 后自动补注册
-- PlaceholderAPI 扩展：装了 PAPI 时，所有 YTtab 占位符都能在别的地方使用
+- Performance placeholders: TPS, MSPT, ping, memory, online count, uptime, date,
+  time, world name, welcome message
+- Region placeholders: MSPT, TPS, load and region id of the region the player is in
+  (through the YTFoliaTab interface; without YTFolia the other placeholders still work)
+- Animation placeholders: %yttab_animation:name% cycles through the frames defined in
+  config.yml, RGB colours supported
+- Built-in display: tab header/footer, player list name format, sidebar scoreboard and
+  boss bar, all with placeholder and animation support
+- TAB coexistence: when TAB is detected the built-in display is disabled and only the
+  %yttab_% placeholders are registered; after /tab reload they are registered again
+- PlaceholderAPI expansion: with PAPI installed every YTtab placeholder can be used
+  anywhere else
 
-## 兼容性
+## Compatibility
 
-| 项目 | 说明 |
+| Item | Details |
 | --- | --- |
-| 服务端 | Paper、Folia、Leaves |
-| Minecraft | 1.21.1 到 26.3，单 jar |
-| Java | 17 及以上（编译用 21） |
-| 软依赖 | PlaceholderAPI、TAB，都不装也能用 |
+| Server | Paper, Folia, Leaves |
+| Minecraft | 1.21.1 through 26.3, single jar |
+| Java | 17 or newer (built with 21) |
+| Soft dependencies | PlaceholderAPI, TAB; both optional |
 
-Folia 下与玩家相关的操作都排到玩家所在区域线程执行，不会跨区域直接改玩家数据。
+On Folia everything player related is scheduled on the player's region thread, no
+cross-region player access.
 
-## 安装
+## Install
 
-1. 把 YTtab-Paper-Folia-1.21.1-26.3-zh.jar 放进 plugins 目录。
-2. 启动服务端；如果用的是 YTFolia 26.3，可以直接 /plugins reload 加载，不用重启。
-3. 修改 plugins/YTtab/config.yml，执行 /yttab reload 生效。
+1. Put YTtab-Paper-Folia-1.21.1-26.3-en.jar into plugins.
+2. Start the server; on YTFolia 26.3 you can also use /plugins reload instead of a restart.
+3. Edit plugins/YTtab/config.yml and run /yttab reload.
 
-## 两种用法
+## Two ways to use it
 
-1. 不装 TAB（推荐，YTtab 全包）：只放 YTtab.jar，删掉 plugins/TAB.jar，由 YTtab 自己显示 Tab 列表，
-   配置在 config.yml 的 display 段。
-2. 继续用 TAB：YTtab 检测到 TAB 后自动停用自己的显示，只负责注册 %yttab_% 占位符；
-   /tab reload 之后 YTtab 会自动补注册，占位符不会变回原始文本。
+1. Without TAB (recommended, YTtab does everything): keep only YTtab.jar, remove
+   plugins/TAB.jar, and let YTtab draw the tab list from the display section of config.yml.
+2. Keep using TAB: YTtab detects TAB, disables its own display and only registers the
+   %yttab_% placeholders. After /tab reload YTtab registers them again, so they never
+   fall back to raw text.
 
-装了 TAB 又想强制用 YTtab 显示，把 display.force-own 改成 true。
+To force YTtab's display even with TAB installed, set display.force-own to true.
 
-两种显示同时开时会互相覆盖，建议只留一个。
+Running both displays at the same time makes them overwrite each other, so pick one.
 
-## 命令与权限
+## Commands and permissions
 
-| 命令 | 说明 | 权限 |
+| Command | Description | Permission |
 | --- | --- | --- |
-| /yttab reload | 重载配置 | yttab.admin（默认 OP） |
-| /yttab info | 查看所有占位符当前值 | yttab.use（默认所有人） |
-| /yttab parse <文本> | 解析文本里的 %yttab_xxx% 占位符 | yttab.use |
-| /yttab help | 显示帮助 | yttab.use |
+| /yttab reload | Reload the configuration | yttab.admin (default OP) |
+| /yttab info | Show the current value of every placeholder | yttab.use (default everyone) |
+| /yttab parse <text> | Parse %yttab_xxx% placeholders in the text | yttab.use |
+| /yttab help | Show help | yttab.use |
 
-命令别名：/ytt。
+Alias: /ytt.
 
-## 占位符
+## Placeholders
 
-| 占位符 | 说明 |
+| Placeholder | Description |
 | --- | --- |
-| %yttab_tps_1% | 1 分钟 TPS |
+| %yttab_tps_1% | TPS over the last minute |
 | %yttab_mspt% | MSPT |
-| %yttab_region_mspt% | 玩家所在区域的 MSPT |
-| %yttab_region_tps% | 玩家所在区域的 TPS |
-| %yttab_region_load% | 玩家所在区域的负载百分比 |
-| %yttab_region_id% | 玩家所在区域的区域编号 |
-| %yttab_ping% | 玩家延迟 |
-| %yttab_online% | 在线人数 |
-| %yttab_online_players_list% | 在线玩家列表 |
-| %yttab_memory_used% | 已用内存（MB） |
-| %yttab_memory_max% | 最大内存（MB） |
-| %yttab_uptime% | 运行时长 |
-| %yttab_date% | 当前日期 |
-| %yttab_time% | 当前时间 |
-| %yttab_world% | 玩家所在世界的显示名（在 世界名称.yml 配置） |
-| %yttab_uuid% | 玩家 UUID |
-| %yttab_welcome% | 欢迎语（config.yml 的 welcome-message） |
-| %yttab_animation:动画名% | 播放 config.yml 里定义的动画 |
+| %yttab_region_mspt% | MSPT of the player's region |
+| %yttab_region_tps% | TPS of the player's region |
+| %yttab_region_load% | Load percentage of the player's region |
+| %yttab_region_id% | Region id of the player's region |
+| %yttab_ping% | Player ping |
+| %yttab_online% | Online player count |
+| %yttab_online_players_list% | Comma separated online player list |
+| %yttab_memory_used% | Used memory (MB) |
+| %yttab_memory_max% | Max memory (MB) |
+| %yttab_uptime% | Server uptime |
+| %yttab_date% | Current date |
+| %yttab_time% | Current time |
+| %yttab_world% | Display name of the player's world (configured in world-names.yml) |
+| %yttab_uuid% | Player UUID |
+| %yttab_welcome% | Welcome message (welcome-message in config.yml) |
+| %yttab_animation:name% | Play an animation defined in config.yml |
 
-占位符里的文本都支持颜色代码（&a、&l、#RRGGBB）和 PlaceholderAPI 变量。
+All text supports colour codes (&a, &l, #RRGGBB) and PlaceholderAPI variables.
 
-/yttab info 可以一次看到这些占位符的当前值，/yttab parse 用来排查某个文本为什么没解析。
+/yttab info shows the current value of every placeholder and /yttab parse helps to
+debug why a text is not being parsed.
 
-## 配置文件
+## Configuration
 
-- config.yml：全中文注释，包含 debug、welcome-message、animations、display 四段。
-- 世界名称.yml：配置 %yttab_world% 显示的世界名，支持颜色代码。
-  插件启动时会自动生成；如果服务器里还留着旧的 world_display.yml，会自动改名迁移。
+- config.yml: English comments, sections debug, welcome-message, animations, display.
+- world-names.yml: display names for %yttab_world%, colour codes supported. Generated
+  on first start; legacy 世界名称.yml and world_display.yml are migrated automatically.
+- placeholder-list.yml: generated documentation of every placeholder of the current
+  version, rebuilt on each start.
 
-## 从源码构建
+## Build from source
 
-需要 JDK 21 和 Maven：
+Needs JDK 21 and Maven:
 
     mvn package
 
-产物是 target/YTtab-Paper-Folia-1.21.1-26.3.jar。
+The result is target/YTtab-Paper-Folia-1.21.1-26.3.jar.
 
-## 已知说明
+## Notes
 
-- 自带显示和 TAB 二选一，同时开会互相覆盖 Tab 列表。
-- 区域占位符依赖 YTFolia 的 YTFoliaTab 接口；普通 Paper/Folia 上没有这个接口时返回空值，其他占位符不受影响。
-- /yttab parse 的文本里如果含空格，建议用引号包起来。
-
-更详细的中文说明见 使用说明.md。
+- Use either the built-in display or TAB, not both; they overwrite each other's tab list.
+- Region placeholders need the YTFoliaTab interface; on plain Paper/Folia they return
+  empty values and the other placeholders are unaffected.
+- Quote the text passed to /yttab parse when it contains spaces.

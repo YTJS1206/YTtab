@@ -1,0 +1,25 @@
+# world-names.yml
+# Configures the custom world names shown by the %yttab_world% placeholder
+# Supports & color codes, for example &a[Overworld], &c[Nether], &5[The End]
+# Worlds that are not configured will show their raw world name (without colors)
+#
+# Note: this file is generated automatically by the plugin; if an old world_display.yml
+#       is still present in the server folder, the plugin renames it to world-names.yml
+#       on startup (content unchanged), so no manual migration is needed.
+
+worlds:
+  # World list.world: name of the world
+  world: "&a[&aOverworld&a]"
+  # World list.world_nether: name of the Nether world
+  world_nether: "&a[&4Nether&a]"
+  # World list.world_the_end: name of the End world
+  world_the_end: "&a[&5The End&a]"
+  # World list.zy_normal: &a[&bResource World&a]
+  zy_normal: '&a[&bResource World&a]'
+  # World list.zyxj_nether: &a[&cNether Resource&a]
+  zyxj_nether: '&a[&cNether Resource&a]'
+  # World list.zymd_the_end: &a[&dEnd Resource&a]
+  zymd_the_end: '&a[&dEnd Resource&a]'
+  # You can freely add other worlds, for example:
+  # my_custom_world: "&6[My World]"
+  # plotworld: "&d[Plot World]"

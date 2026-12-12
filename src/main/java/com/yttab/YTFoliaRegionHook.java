@@ -8,21 +8,21 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 从 YTFolia 服务端读取「玩家所在区域」的 MSPT / TPS / 负载 / 区域编号，供 YTtab 占位符使用。
+ * Reads the MSPT / TPS / load / region id of "the player's region" from the YTFolia server, for YTtab placeholders.
  *
- * <p>YTFolia 里对应 {@code io.papermc.paper.threadedregions.YTFoliaTab#currentRegionInfo()}，
- * 它在服务端 jar 里，插件编译期拿不到，所以用反射；Folia 的区域数据只能在玩家所在区域线程读，
- * 所以采样挂在玩家自己的定时任务里（{@link SamplingManager#startPlayerSampling}），
- * 占位符解析时只读缓存。
+ * <p>In YTFolia this corresponds to {@code io.papermc.paper.threadedregions.YTFoliaTab#currentRegionInfo()},
+ * which lives in the server jar and is not available at plugin compile time, hence the reflection; Folia region
+ * data can only be read on the player's region thread, so sampling is attached to the player's own scheduled task
+ * ({@link SamplingManager#startPlayerSampling}), and placeholder resolution only reads the cache.
  *
- * <p>占位符：
+ * <p>Placeholders:
  * <pre>
- *     %yttab_region_mspt%   区域 MSPT（两位小数）
- *     %yttab_region_tps%    区域 TPS
- *     %yttab_region_load%   区域负载百分比
- *     %yttab_region_id%     区域编号
+ *     %yttab_region_mspt%   region MSPT (two decimals)
+ *     %yttab_region_tps%    region TPS
+ *     %yttab_region_load%   region load percentage
+ *     %yttab_region_id%     region id
  * </pre>
- * 取不到数据时返回空字符串（不返回 0，避免误导）。
+ * Returns an empty string when data is unavailable (never 0, to avoid misleading output).
  */
 public final class YTFoliaRegionHook {
 
@@ -35,7 +35,7 @@ public final class YTFoliaRegionHook {
     private YTFoliaRegionHook() {
     }
 
-    /** 必须在玩家所在区域的线程上调用。 */
+    /** Must be called on the player's region thread. */
     public static void sample(final Player player) {
         if (player == null) {
             return;
@@ -53,7 +53,7 @@ public final class YTFoliaRegionHook {
                 }
             }
         } catch (final Throwable ignored) {
-            // 区域还没就绪、服务器不是 YTFolia 等情况，保留上一次的值
+            // Region not ready yet, server is not YTFolia, etc.: keep the previous value
         }
     }
 
@@ -63,7 +63,7 @@ public final class YTFoliaRegionHook {
         }
     }
 
-    /** 取某一项，取不到返回空串。index: 0=mspt 1=tps 2=load 3=regionId */
+    /** Reads one item, returns an empty string when unavailable. index: 0=mspt 1=tps 2=load 3=regionId */
     public static String get(final Player player, final int index) {
         if (player == null) {
             return "";

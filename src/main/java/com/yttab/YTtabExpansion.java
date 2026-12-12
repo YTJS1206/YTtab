@@ -6,8 +6,8 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * YTtab 的 PlaceholderAPI 扩展。
- * 统一走 PlaceholderManager.resolveYttabPlaceholder，与命令解析逻辑一致。
+ * PlaceholderAPI expansion for YTtab.
+ * All lookups go through PlaceholderManager.resolveYttabPlaceholder, consistent with command parsing.
  */
 public class YTtabExpansion extends PlaceholderExpansion {
 

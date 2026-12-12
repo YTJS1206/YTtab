@@ -30,7 +30,7 @@ public class SchedulerImpl {
 
     public boolean isFolia() { return folia; }
 
-    /** 玩家专属定时任务：Folia 用实体调度器按区域线程跑，Paper 用 Bukkit 调度器。 */
+    /** Per-player repeating task: Folia runs it on region threads via the entity scheduler, Paper uses the Bukkit scheduler. */
     public TaskHandle runForPlayerTimer(Player player, Runnable task, long periodTicks) {
         if (player == null) {
             return () -> {};
@@ -110,7 +110,7 @@ public class SchedulerImpl {
         return bt::cancel;
     }
 
-    /** ★ 这是你缺的方法 */
+    /** ★ This is the method you were missing */
     public TaskHandle runForPlayerTimer(Player player, Runnable task, long delayTicks, long periodTicks) {
         if (player == null || !player.isOnline()) return () -> {};
         if (folia) {
@@ -136,7 +136,7 @@ public class SchedulerImpl {
         return bt::cancel;
     }
 
-    /** 在某个区块所属区域上跑固定周期任务（Folia 的区域调度器；Paper 退化成主线程任务） */
+    /** Run a fixed-rate task on the region owning a chunk (Folia region scheduler; on Paper it degrades to a main-thread task) */
     public TaskHandle runAtChunkTimer(World world, int chunkX, int chunkZ, Runnable task, long delayTicks, long periodTicks) {
         if (world == null) return () -> {};
         if (folia) {
