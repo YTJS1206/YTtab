@@ -1,0 +1,9 @@
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+
+# Local build copies
+编译产物/

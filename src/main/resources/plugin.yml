@@ -1,0 +1,26 @@
+name: YTtab
+version: 1.0.0
+main: com.yttab.YTtab
+api-version: '1.21'
+folia-supported: true
+author: ytsj
+description: 提供服务器性能占位符，内置动画占位符支持，支持命令独立解析
+softdepend: [PlaceholderAPI, TAB]
+
+commands:
+  yttab:
+    description: YTtab 管理命令
+    usage: |
+      /yttab reload - 重载配置（需 yttab.admin）
+      /yttab info - 查看所有占位符当前值
+      /yttab parse <文本> - 解析文本中的 %yttab_xxx% 占位符
+      /yttab help - 显示帮助
+    aliases: [ytt]
+
+permissions:
+  yttab.admin:
+    description: 允许重载配置
+    default: op
+  yttab.use:
+    description: 允许使用 info / parse / help 命令
+    default: true

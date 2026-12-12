@@ -1,0 +1,158 @@
+# =================================================================== #
+#                       YTtab 配置文件                               #
+#                       作者: ytsj                                   #
+# =================================================================== #
+# 本配置文件用于控制 YTtab 插件的所有行为
+# 修改后请使用 /yttab reload 重载配置
+
+# ==================== 基本设置 ====================
+# 是否开启调试模式（控制台输出占位符解析日志）
+# true: 开启调试，输出详细日志；false: 仅输出重要信息
+debug: false
+
+# ==================== 欢迎消息设置 ====================
+# %yttab_welcome% 占位符对应的自定义消息（支持颜色代码和 PlaceholderAPI）
+# 此消息不会自动发送到聊天栏，仅供其他插件调用
+# 可以使用 %yttab_animation:Welcome% 动画占位符，以及 %player% 等 PAPI 变量
+welcome-message: "&r&7&l>>%yttab_animation:Welcome% 进入服务器: &3&l%player%&7&l! &7&l<<<<"
+
+# ==================== 动画设置 ====================
+# 定义动画序列，可在任意占位符中使用 %yttab_animation:动画名称%
+# 每个动画包含 frames（帧列表）和 interval-seconds（帧切换速度，单位：秒）
+# 支持 RGB 十六进制颜色（如 #FF0000）和传统 & 颜色代码（如 &c）
+animations:
+  # ---------- 欢迎动画（暗色调渐变打字机效果） ----------
+  Welcome:
+    # 动画帧列表（每帧是一个字符串）
+    frames:
+      - '#AA2222欢_'          # 第1帧：暗红色“欢_”
+      - '#AA2222欢_'          # 第2帧：停留
+      - '#AA4422欢迎_'        # 第3帧：暗橙色“欢迎_”
+      - '#AA4422欢迎光_'      # 第4帧：增加“光”
+      - '#AA6622欢迎光临_'    # 第5帧：土黄色“欢迎光临_”
+      - '#AA6622欢迎光临Y_'   # 第6帧：增加“Y”
+      - '#8866AA欢迎光临YT_'  # 第7帧：暗紫灰“欢迎光临YT_”
+      - '#8866AA欢迎光临YT服_' # 第8帧：增加“服”
+      - '#5566AA欢迎光临YT服务_' # 第9帧：暗蓝灰“欢迎光临YT服务_”
+      - '#4466AA欢迎光临YT服务器_' # 第10帧：暗蓝“欢迎光临YT服务器_”
+      - '#4466AA欢迎光临YT服务器_' # 第11帧：停留
+      - '#8844AA欢迎光临YT服务_' # 第12帧：暗紫，开始回退，去掉“器”
+      - '#8844AA欢迎光临YT服_' # 第13帧：去掉“务”
+      - '#AA44AA欢迎光临YT_'  # 第14帧：暗品红，去掉“服”
+      - '#AA44AA欢迎光临Y_'   # 第15帧：去掉“T”
+      - '#AA2222欢迎光临_'    # 第16帧：暗红，去掉“Y”
+      - '#AA2222欢迎光临_'    # 第17帧：停留
+      - '#AA4422欢迎光_'      # 第18帧：暗橙，去掉“临”
+      - '#AA4422欢迎_'        # 第19帧：去掉“光”
+      - '#AA6622欢_'          # 第20帧：土黄，回到“欢”
+      - '#AA6622欢_'          # 第21帧：循环起点
+    # 帧切换速度（单位：秒），0.3秒一帧可产生较流畅的打字效果
+    interval-seconds: 0.3
+
+  # ---------- 主服务器 IP 动画（彩虹色流动，每个字符独立颜色） ----------
+  Server_Name_IP:
+    # 每一帧是一个完整的彩色字符串，每个字符用 #RRGGBB 颜色单独着色
+    frames:
+      # 第1帧：红、橙、黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝
+      - '#FF4444m#FF8844c#FFCC44.#44FF44y#4488FFt#4444CCs#8844FFj#FF4444m#FF8844c#FFCC44.#44FF44c#4488FFn'
+      # 第2帧：橙、黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛
+      - '#FF8844m#FFCC44c#44FF44.#4488FFy#4444CCt#8844FFs#FF4444j#FF8844m#FFCC44c#44FF44.#4488FFc#4444CCn'
+      # 第3帧：黄、绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫
+      - '#FFCC44m#44FF44c#4488FF.#4444CCy#8844FFt#FF4444s#FF8844j#FFCC44m#44FF44c#4488FF.#4444CCc#8844FFn'
+      # 第4帧：绿、蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫、红
+      - '#44FF44m#4488FFc#4444CC.#8844FFy#FF4444t#FF8844s#FFCC44j#44FF44m#4488FFc#4444CC.#8844FFc#FF4444n'
+      # 第5帧：蓝、靛、紫、红、橙、黄、绿、蓝、靛、紫、红、橙
+      - '#4488FFm#4444CCc#8844FF.#FF4444y#FF8844t#FFCC44s#44FF44j#4488FFm#4444CCc#8844FF.#FF4444c#FF8844n'
+      # 第6帧：靛、紫、红、橙、黄、绿、蓝、靛、紫、红、橙、黄
+      - '#4444CCm#8844FFc#FF4444.#FF8844y#FFCC44t#44FF44s#4488FFj#4444CCm#8844FFc#FF4444.#FF8844c#FFCC44n'
+      # 第7帧：紫、红、橙、黄、绿、蓝、靛、紫、红、橙、黄、绿
+      - '#8844FFm#FF4444c#FF8844.#FFCC44y#44FF44t#4488FFs#4444CCj#8844FFm#FF4444c#FF8844.#FFCC44c#44FF44n'
+    # 帧切换速度（秒），0.5秒一帧产生流畅的流动感
+    interval-seconds: 0.5
+
+  # ---------- 副服务器 IP 动画（彩虹色流动，每个字符独立颜色） ----------
+  Server_Name_IP_Sub:
+    # 副服务器 IP 的每一帧（彩虹流动，每个字符单独上色）
+    frames:
+      - '#FF4444m#FF8844c#FFCC44.#44FF44y#4488FFt#4444CCs#8844FFj#FF4444m#FF8844c#FFCC44.#44FF44t#4488FFo#4444CCp'
+      - '#FF8844m#FFCC44c#44FF44.#4488FFy#4444CCt#8844FFs#FF4444j#FF8844m#FFCC44c#44FF44.#4488FFt#4444CCo#8844FFp'
+      - '#FFCC44m#44FF44c#4488FF.#4444CCy#8844FFt#FF4444s#FF8844j#FFCC44m#44FF44c#4488FF.#4444CCt#8844FFo#FF4444p'
+      - '#44FF44m#4488FFc#4444CC.#8844FFy#FF4444t#FF8844s#FFCC44j#44FF44m#4488FFc#4444CC.#8844FFt#FF4444o#FF8844p'
+      - '#4488FFm#4444CCc#8844FF.#FF4444y#FF8844t#FFCC44s#44FF44j#4488FFm#4444CCc#8844FF.#FF4444t#FF8844o#FFCC44p'
+      - '#4444CCm#8844FFc#FF4444.#FF8844y#FFCC44t#44FF44s#4488FFj#4444CCm#8844FFc#FF4444.#FF8844t#FFCC44o#44FF44p'
+      - '#8844FFm#FF4444c#FF8844.#FFCC44y#44FF44t#4488FFs#4444CCj#8844FFm#FF4444c#FF8844.#FFCC44t#44FF44o#4488FFp'
+    interval-seconds: 0.5            # 帧切换速度（秒）
+
+  # ---------- 服务器标题简洁版（YT服务器 彩虹流动） ----------
+  Server_Name_IP_Simple:
+    # 简洁标题的每一帧（5 个字一组彩虹流动）
+    frames:
+      - '#FF4444Y#FF8844T#FFCC44服#4488FF务#8844FF器'   # 第1帧：Y红，T橙，服黄，务蓝，器紫
+      - '#FF8844Y#FFCC44T#4488FF服#8844FF务#FF44CC器'   # 第2帧：Y橙，T黄，服蓝，务紫，器粉
+      - '#FFCC44Y#4488FFT#8844FF服#FF44CC务#FF4444器'   # 第3帧：Y黄，T蓝，服紫，务粉，器红
+      - '#4488FFY#8844FFT#FF44CC服#FF4444务#FF8844器'   # 第4帧：Y蓝，T紫，服粉，务红，器橙
+      - '#8844FFY#FF44CCT#FF4444服#FF8844务#FFCC44器'   # 第5帧：Y紫，T粉，服红，务橙，器黄
+      - '#FF44CCY#FF4444T#FF8844服#FFCC44务#4488FF器'   # 第6帧：Y粉，T红，服橙，务黄，器蓝
+    interval-seconds: 0.5            # 帧切换速度（秒）
+
+  # ---------- 服务器标题简洁版（暖色流动） ----------
+  Server_Name_IP_Simple2:
+    # 简洁标题暖色版的每一帧（金/暗金/橙/铜/亮橙轮转）
+    frames:
+      - '#FFD700Y#DAA520T#FFA500服#CD7F32务#FF8C00器'   # 第1帧：Y金，T暗金，服橙，务铜，器亮橙
+      - '#DAA520Y#FFA500T#CD7F32服#FF8C00务#FFD700器'   # 第2帧：Y暗金，T橙，服铜，务亮橙，器金
+      - '#FFA500Y#CD7F32T#FF8C00服#FFD700务#DAA520器'   # 第3帧：Y橙，T铜，服亮橙，务金，器暗金
+      - '#CD7F32Y#FF8C00T#FFD700服#DAA520务#FFA500器'   # 第4帧：Y铜，T亮橙，服金，务暗金，器橙
+      - '#FF8C00Y#FFD700T#DAA520服#FFA500务#CD7F32器'   # 第5帧：Y亮橙，T金，服暗金，务橙，器铜
+    interval-seconds: 0.5            # 帧切换速度（秒）
+
+
+# ==================== 显示：YTtab 自己显示 TAB 列表 ====================
+# 说明：开启后 YTtab 不用再装 TAB 插件，自己维护 Tab 列表页头/页脚、玩家列表名、
+#       侧边计分板、Boss 血条；如果同时装了 TAB，两边会互相覆盖，建议只留一个。
+# 所有文本都支持 %yttab_xxx% 占位符、%yttab_animation:动画名% 动画，
+# 装了 PlaceholderAPI 的话也支持外部 PAPI 变量。
+display:
+  # 总开关：true 开启 YTtab 自带的 Tab 列表显示
+  enabled: true
+  # 装了 TAB 插件时是否强制用 YTtab 自己的显示（默认 false：检测到 TAB 就自动停用，避免两边抢 Tab 列表）
+  force-own: false
+  # 刷新间隔（秒）：越小越流畅，开销也越大，1 秒一般够用
+  interval-seconds: 1
+  # Tab 列表页头（按 Tab 键看到的最上面几行，每行一条，可写多行）
+  header:
+    - '&b&lYT服务器'
+    - '&e%yttab_animation:Server_Name_IP_Simple%'
+    - '&7在线: &f%yttab_online%   &7TPS: &a%yttab_tps_1%'
+  # Tab 列表页脚（按 Tab 键看到的最下面几行，可写多行）
+  footer:
+    - '&7延迟: &a%yttab_ping%ms   &7内存: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
+  # 玩家自己在 Tab 列表里的名字格式（%player_name% 会替换成玩家名；留空表示不修改）
+  tablist-format: '&7[&b%yttab_online%&7] &f%player_name%'
+  # 侧边计分板（屏幕右侧）
+  scoreboard:
+    # 是否显示侧边计分板
+    enabled: true
+    # 计分板标题
+    title: '&b&lYT服务器'
+    # 计分板内容（每行一条，最多 15 行）
+    lines:
+      - '&7在线: &f%yttab_online%'
+      - '&7TPS: &a%yttab_tps_1%'
+      - '&7MSPT: &a%yttab_mspt%'
+      - '&7延迟: &a%yttab_ping%ms'
+      - '&7内存: &f%yttab_memory_used%&7/&f%yttab_memory_max% MB'
+      - '&7区域: &f%yttab_region_id%'
+      - '&8&m----------------'
+  # Boss 血条（屏幕上方进度条）
+  bossbar:
+    # 是否显示 Boss 血条
+    enabled: false
+    # 血条标题
+    title: '&eTPS: &a%yttab_tps_1%'
+    # 颜色：PINK、BLUE、RED、GREEN、YELLOW、PURPLE、WHITE
+    color: BLUE
+    # 样式：SOLID（实心）、SEGMENTED_6、SEGMENTED_10、SEGMENTED_12、SEGMENTED_20
+    style: SOLID
+    # 进度：0.0 到 1.0
+    progress: 1.0

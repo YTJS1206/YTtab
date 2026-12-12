@@ -1,0 +1,24 @@
+# 世界名称.yml
+# 用于配置 %yttab_world% 占位符显示的世界自定义名称
+# 支持 & 颜色代码，例如 &a[主世界]、&c[下界]、&5[末地]
+# 未配置的世界将显示原始世界名（无颜色）
+#
+# 说明：这个文件由插件自动生成；如果服务器目录里还留着老的 world_display.yml，
+#       插件启动时会自动把它改名成 世界名称.yml（内容不变），不用手动迁移。
+
+worlds:
+  # 世界列表.world：世界名
+  world: "&a[&a主世界&a]"
+  # 世界列表.world_nether：下界世界名
+  world_nether: "&a[&4下界&a]"
+  # 世界列表.world_the_end：末地世界名
+  world_the_end: "&a[&5末地&a]"
+  # 世界列表.zy_normal：&a[&b资源世界&a]
+  zy_normal: '&a[&b资源世界&a]'
+  # 世界列表.zyxj_nether：&a[&c下界资源世界&a]
+  zyxj_nether: '&a[&c下界资源世界&a]'
+  # 世界列表.zymd_the_end：&a[&d末地资源世界&a]
+  zymd_the_end: '&a[&d末地资源世界&a]'
+  # 你可以自由添加其他世界，比如：
+  # my_custom_world: "&6[我的世界]"
+  # plotworld: "&d[地皮世界]"
